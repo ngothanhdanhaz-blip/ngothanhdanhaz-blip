@@ -67,7 +67,7 @@
   <img alt="Ngô Thành Danh — footer" src="./assets/dark/footer.svg" width="100%">
 </picture>
 
-[![GitHub](https://img.shields.io/badge/GitHub-ngothanhdanhaz-blip-1a7f37?style=flat-square&logo=github&logoColor=white)](https://github.com/ngothanhdanhaz-blip)
+[![GitHub](https://img.shields.io/badge/GitHub-ngothanhdanhaz--blip-1a7f37?style=flat-square&logo=github&logoColor=white)](https://github.com/ngothanhdanhaz-blip)
 [![Gmail](https://img.shields.io/badge/Gmail-ngothanhdanhaz%40gmail.com-1a7f37?style=flat-square&logo=gmail&logoColor=white)](mailto:ngothanhdanhaz@gmail.com)
 [![Discord](https://img.shields.io/badge/Discord-discord.gg%2Fdanhgay-1a7f37?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/danhgay)
 [![Konect](https://img.shields.io/badge/Konect-konect.gg%2Fzic-1a7f37?style=flat-square&logo=konect&logoColor=white)](https://konect.gg/zic)
