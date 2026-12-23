@@ -388,12 +388,13 @@ ${pills}
       ["email  ", config.email],
       ["discord", "discord.gg/danhgay"],
       ["konect ", "konect.gg/zic"],
+      ["web    ", "ngothanhdanhaz-blip.github.io/portfolio"],
       ["based  ", `${config.location} · UTC+07:00`],
     ].map(([k, v], i) => {
       const y = 126 + i * 34;
       return `${text(36, y, `${k} ->`, t, { size: 15, fill: t.accent, weight: 700, delay: i * 0.07 })}${text(164, y, v, t, { size: 15, delay: i * 0.07 })}`;
     }).join("");
-    return card(t, "links", 320, `${prompt(t, "cat links.txt")}${rows}`, 71);
+    return card(t, "links", 354, `${prompt(t, "cat links.txt")}${rows}`, 71);
   },
 
   orbit(t) {
@@ -428,21 +429,22 @@ ${text(cx, cy + 20, "core", t, { size: 12, fill: t.muted, anchor: "middle", cls:
       ["  stack: ['Flutter', 'Dart', 'Node.js'],", t.accent],
       ["  building: 'Omega Quiz + Discord Bot',", t.accent],
       ["  intern: 'IT Support @ Dai Duong',", t.accent],
+      ["  sens: '1600 DPI x 0.3 = 480 eDPI',", t.accent],
       ["  coffee: true, bugs: 'fixing...',", t.text],
       ["};", t.text],
       ["danh.ship(); // every day", t.levels[4]],
     ];
     const rows = lines.map(([ln, col], i) => {
       const y = 132 + i * 31;
-      return `${text(64, y, String(i + 1).padStart(2, "0"), t, { size: 13, fill: t.muted, anchor: "end", delay: i * 0.09 })}${text(84, y, ln, t, { size: 16.5, fill: col, weight: i === 9 ? 700 : 400, delay: i * 0.09 })}`;
+      return `${text(64, y, String(i + 1).padStart(2, "0"), t, { size: 13, fill: t.muted, anchor: "end", delay: i * 0.09 })}${text(84, y, ln, t, { size: 16.5, fill: col, weight: i === 10 ? 700 : 400, delay: i * 0.09 })}`;
     }).join("");
     const body = `
 ${prompt(t, "code danh.ts")}
-<rect x="36" y="100" width="828" height="338" rx="12" fill="${t.panel}" stroke="url(#edge)" stroke-width="1.6"/>
-<line x1="76" y1="100" x2="76" y2="438" stroke="${t.border}"/>
+<rect x="36" y="100" width="828" height="369" rx="12" fill="${t.panel}" stroke="url(#edge)" stroke-width="1.6"/>
+<line x1="76" y1="100" x2="76" y2="469" stroke="${t.border}"/>
 ${rows}
-<rect class="cursor" x="300" y="398" width="11" height="20" fill="${t.accent}" filter="url(#glow)"/>`;
-    return card(t, "danh.ts", 470, body, 97);
+<rect class="cursor" x="300" y="429" width="11" height="20" fill="${t.accent}" filter="url(#glow)"/>`;
+    return card(t, "danh.ts", 501, body, 97);
   },
 
   footer(t) {
@@ -478,18 +480,118 @@ const picture = (name, alt) => `<picture>
   <img alt="${alt}" src="./assets/dark/${name}.svg" width="100%">
 </picture>`;
 
+// shields.io: "-" là dấu tách label/message nên phải escape thành "--", "_" thành "__"
+const shieldEscape = (s) => encodeURIComponent(s.replace(/-/g, "--").replace(/_/g, "__"));
 const badge = (label, message, href) =>
-  `[![${label}](https://img.shields.io/badge/${encodeURIComponent(label)}-${encodeURIComponent(message)}-1a7f37?style=flat-square&logo=${label.toLowerCase()}&logoColor=white)](${href})`;
+  `[![${label}](https://img.shields.io/badge/${shieldEscape(label)}-${shieldEscape(message)}-1a7f37?style=flat-square&logo=${label.toLowerCase()}&logoColor=white)](${href})`;
+
+const U = config.username;
+const dyn = (dark, light, alt, width = "100%") => `<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="${dark}">
+  <source media="(prefers-color-scheme: light)" srcset="${light}">
+  <img alt="${alt}" src="${dark}" width="${width}">
+</picture>`;
+
+const statsCard = dyn(
+  `https://github-stats-extended.vercel.app/api?username=${U}&show_icons=true&hide_border=true&bg_color=0d1117&title_color=3fb950&icon_color=3fb950&text_color=e6edf3`,
+  `https://github-stats-extended.vercel.app/api?username=${U}&show_icons=true&hide_border=true&bg_color=ffffff&title_color=1a7f37&icon_color=1a7f37&text_color=1f2328`,
+  "GitHub stats (live)", "49%");
+const langsCard = dyn(
+  `https://github-stats-extended.vercel.app/api/top-langs?username=${U}&layout=compact&langs_count=6&hide_border=true&bg_color=0d1117&title_color=3fb950&text_color=e6edf3`,
+  `https://github-stats-extended.vercel.app/api/top-langs?username=${U}&layout=compact&langs_count=6&hide_border=true&bg_color=ffffff&title_color=1a7f37&text_color=1f2328`,
+  "Top languages (live)", "49%");
+const streakCard = dyn(
+  `https://streak-stats.demolab.com/?user=${U}&hide_border=true&background=0d1117&ring=3fb950&fire=3fb950&currStreakLabel=3fb950&currStreakNum=e6edf3&sideNums=e6edf3&sideLabels=e6edf3&dates=8b949e`,
+  `https://streak-stats.demolab.com/?user=${U}&hide_border=true&background=ffffff&ring=1a7f37&fire=1a7f37&currStreakLabel=1a7f37&currStreakNum=1f2328&sideNums=1f2328&sideLabels=1f2328&dates=57606a`,
+  "Contribution streak (live)");
+const activityGraph = dyn(
+  `https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=${U}&hide_border=true&bg_color=0d1117&color=e6edf3&line=3fb950&point=3fb950&area=true&area_color=3fb950`,
+  `https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=${U}&hide_border=true&bg_color=ffffff&color=1f2328&line=1a7f37&point=1a7f37&area=true&area_color=1a7f37`,
+  "Activity graph — last 31 days (live)");
+const skillIcons = dyn(
+  `https://skillicons.dev/icons?i=flutter,dart,cpp,js,nodejs,discordjs,arduino,figma,git,github,vscode,firebase&theme=dark&perline=12`,
+  `https://skillicons.dev/icons?i=flutter,dart,cpp,js,nodejs,discordjs,arduino,figma,git,github,vscode,firebase&theme=light&perline=12`,
+  "Tech stack icons");
+const snake = dyn(
+  `https://raw.githubusercontent.com/${U}/${U}/output/github-contribution-grid-snake-dark.svg`,
+  `https://raw.githubusercontent.com/${U}/${U}/output/github-contribution-grid-snake.svg`,
+  "Contribution snake (auto-generated by GitHub Actions)");
+const contrib3d = dyn(
+  `./profile-3d-contrib/profile-night-green.svg`,
+  `./profile-3d-contrib/profile-green-animate.svg`,
+  "3D contribution calendar (auto-generated by GitHub Actions)");
+
+const sections = {
+  header: picture("header", `${config.name} — header`),
+  "git-log": picture("git-log", `${config.name} — git log`),
+  activity: picture("activity", `${config.name} — activity`),
+  orbit: picture("orbit", `${config.name} — tech orbit`),
+  code: picture("code", `${config.name} — danh.ts`),
+  stack: picture("stack", `${config.name} — stack`),
+  stats: picture("stats", `${config.name} — stats`),
+  languages: picture("languages", `${config.name} — languages`),
+  projects: picture("projects", `${config.name} — projects`),
+  links: picture("links", `${config.name} — links`),
+  footer: picture("footer", `${config.name} — footer`),
+};
 
 const readme = `<!-- File này do scripts/generate.mjs sinh ra. Sửa profile.config.json rồi chạy lại script. -->
 <div align="center">
 
-${order.map((n) => picture(n, `${config.name} — ${n}`)).join("\n\n")}
+${sections.header}
 
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=3FB950&center=true&vCenter=true&width=700&lines=Mobile+Dev+%7C+Flutter+%26+Dart;IT+Support+Intern+%40+Dai+Duong;Valorant+1600+DPI+x+0.3+%3D+480+eDPI)](https://ngothanhdanhaz-blip.github.io/portfolio)
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-ngothanhdanhaz--blip.github.io%2Fportfolio-1a7f37?style=flat-square&logo=githubpages&logoColor=white)](https://ngothanhdanhaz-blip.github.io/portfolio)
 ${badge("GitHub", config.username, `https://github.com/${config.username}`)}
 ${badge("Gmail", config.email, `mailto:${config.email}`)}
 ${badge("Discord", "discord.gg/danhgay", "https://discord.gg/danhgay")}
 ${badge("Konect", "konect.gg/zic", "https://konect.gg/zic")}
+[![Valorant](https://img.shields.io/badge/Valorant-1600_DPI_x_0.3-1a7f37?style=flat-square&logo=valorant&logoColor=white)](https://konect.gg/zic)
+![Profile views](https://komarev.com/ghpvc/?username=${U}&label=Profile+views&color=1a7f37&style=flat-square)
+
+**${config.name}** — sinh viên ${config.school}, ${config.major.toLowerCase()}. Đang xây Omega Quiz bằng Flutter, bot Discord bằng Node.js + Gemini, và thực tập Hỗ trợ kỹ thuật IT tại Đại Dương.
+🌐 Portfolio 3D: **[ngothanhdanhaz-blip.github.io/portfolio](https://ngothanhdanhaz-blip.github.io/portfolio)** · 🎮 Gear: Attack Shark X68 Pro HE · Razer Viper V3 Pro White · 1600 DPI × 0.3
+
+${sections["git-log"]}
+
+${sections.activity}
+
+<details>
+<summary>🐍 Snake + 3D contribution + activity graph (tự sinh bằng GitHub Actions)</summary>
+
+${snake}
+
+${contrib3d}
+
+${activityGraph}
+
+</details>
+
+${sections.orbit}
+
+${sections.code}
+
+${sections.stack}
+
+${skillIcons}
+
+${sections.stats}
+
+${statsCard}
+${langsCard}
+
+${streakCard}
+
+${sections.languages}
+
+${sections.projects}
+
+**[🌐 Portfolio](https://ngothanhdanhaz-blip.github.io/portfolio)** · **[💻 GitHub](https://github.com/${U})** · **[🎧 Konect gear](https://konect.gg/zic)** · **[💬 Discord](https://discord.gg/danhgay)**
+
+${sections.links}
+
+${sections.footer}
 
 </div>
 `;
