@@ -1,0 +1,1 @@
+{"name":"github-profile-danh","private":true,"scripts":{"generate":"node scripts/generate.mjs"},"type":"module"}
