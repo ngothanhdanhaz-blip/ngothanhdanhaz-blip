@@ -74,9 +74,9 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flutter,dart,cpp,js,nodejs,discordjs,arduino,figma,git,github,vscode,firebase&theme=dark&perline=12">
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=flutter,dart,cpp,js,nodejs,discordjs,arduino,figma,git,github,vscode,firebase&theme=light&perline=12">
-  <img alt="Tech stack icons" src="https://skillicons.dev/icons?i=flutter,dart,cpp,js,nodejs,discordjs,arduino,figma,git,github,vscode,firebase&theme=dark&perline=12" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flutter%2Cdart%2Ccpp%2Cjs%2Cnodejs%2Cdiscordjs%2Carduino%2Cfigma%2Cgit%2Cgithub%2Cvscode%2Cfirebase&theme=dark&perline=12">
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=flutter%2Cdart%2Ccpp%2Cjs%2Cnodejs%2Cdiscordjs%2Carduino%2Cfigma%2Cgit%2Cgithub%2Cvscode%2Cfirebase&theme=light&perline=12">
+  <img alt="Tech stack icons" src="https://skillicons.dev/icons?i=flutter%2Cdart%2Ccpp%2Cjs%2Cnodejs%2Cdiscordjs%2Carduino%2Cfigma%2Cgit%2Cgithub%2Cvscode%2Cfirebase&theme=dark&perline=12" width="667">
 </picture>
 
 <picture>
